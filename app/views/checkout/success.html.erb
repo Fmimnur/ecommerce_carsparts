@@ -1,0 +1,58 @@
+<div class="text-center py-5">
+  <h1 class="text-success">Order Placed Successfully!</h1>
+  <p class="lead">Thank you for your order, <%= current_user.first_name %>!</p>
+
+  <% if @order %>
+    <div class="card mx-auto mt-4" style="max-width: 500px;">
+      <div class="card-header">
+        <h5>Order #<%= @order.id %></h5>
+      </div>
+      <div class="card-body">
+        <table class="table table-sm">
+          <tbody>
+            <% @order.order_items.each do |item| %>
+              <tr>
+                <td><%= item.product.name %> x <%= item.quantity %></td>
+                <td class="text-end">$<%= number_with_precision(item.subtotal, precision: 2) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>Subtotal</td>
+              <td class="text-end">$<%= number_with_precision(@order.subtotal, precision: 2) %></td>
+            </tr>
+            <% if @order.gst > 0 %>
+              <tr>
+                <td>GST</td>
+                <td class="text-end">$<%= number_with_precision(@order.gst, precision: 2) %></td>
+              </tr>
+            <% end %>
+            <% if @order.pst > 0 %>
+              <tr>
+                <td>PST</td>
+                <td class="text-end">$<%= number_with_precision(@order.pst, precision: 2) %></td>
+              </tr>
+            <% end %>
+            <% if @order.hst > 0 %>
+              <tr>
+                <td>HST</td>
+                <td class="text-end">$<%= number_with_precision(@order.hst, precision: 2) %></td>
+              </tr>
+            <% end %>
+            <tr class="fw-bold">
+              <td>Total</td>
+              <td class="text-end">$<%= number_with_precision(@order.total, precision: 2) %></td>
+            </tr>
+          </tfoot>
+        </table>
+        <p class="mb-0"><strong>Status:</strong> <%= @order.status.capitalize %></p>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="mt-4">
+    <a href="/products" class="btn btn-primary">Continue Shopping</a>
+    <a href="/account" class="btn btn-outline-secondary">View My Orders</a>
+  </div>
+</div>

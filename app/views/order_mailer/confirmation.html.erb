@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+    .header { background: #212529; color: white; padding: 20px; text-align: center; }
+    .content { padding: 20px; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+    th { background: #f8f9fa; }
+    .total { font-size: 18px; font-weight: bold; }
+    .footer { background: #f8f9fa; padding: 20px; text-align: center; font-size: 12px; color: #666; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Prairie Performance Auto Parts</h1>
+    </div>
+
+    <div class="content">
+      <h2>Thank you for your order, <%= @user.first_name %>!</h2>
+      <p>Your order has been received and is being processed.</p>
+
+      <h3>Order #<%= @order.id %></h3>
+      <p>Date: <%= @order.created_at.strftime("%B %d, %Y") %></p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @order.order_items.each do |item| %>
+            <tr>
+              <td><%= item.product.name %></td>
+              <td><%= item.quantity %></td>
+              <td>$<%= sprintf('%.2f', item.price) %></td>
+              <td>$<%= sprintf('%.2f', item.subtotal) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+
+      <table>
+        <tr>
+          <td>Subtotal:</td>
+          <td>$<%= sprintf('%.2f', @order.subtotal) %></td>
+        </tr>
+        <% if @order.gst > 0 %>
+          <tr>
+            <td>GST:</td>
+            <td>$<%= sprintf('%.2f', @order.gst) %></td>
+          </tr>
+        <% end %>
+        <% if @order.pst > 0 %>
+          <tr>
+            <td>PST:</td>
+            <td>$<%= sprintf('%.2f', @order.pst) %></td>
+          </tr>
+        <% end %>
+        <% if @order.hst > 0 %>
+          <tr>
+            <td>HST:</td>
+            <td>$<%= sprintf('%.2f', @order.hst) %></td>
+          </tr>
+        <% end %>
+        <tr class="total">
+          <td>Total:</td>
+          <td>$<%= sprintf('%.2f', @order.total) %></td>
+        </tr>
+      </table>
+
+      <p>If you have any questions about your order, please contact us.</p>
+    </div>
+
+    <div class="footer">
+      <p>Prairie Performance Auto Parts</p>
+      <p>1 Temp St, Winnipeg, Manitoba R1R 1R1</p>
+      <p>(204) 204-2040</p>
+    </div>
+  </div>
+</body>
+</html>

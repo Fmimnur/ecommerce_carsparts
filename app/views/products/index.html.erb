@@ -1,0 +1,53 @@
+<%= render 'shared/breadcrumbs', breadcrumbs: [{name: "Products", path: "/products"}] %>
+<h1>Our Products</h1>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <%= search_form_for @q, url: products_path, method: :get do |f| %>
+      <div class="row g-3 align-items-end">
+        <div class="col-md-5">
+          <%= f.label :name_or_description_cont, "Search", class: "form-label" %>
+          <%= f.text_field :name_or_description_cont, class: "form-control", placeholder: "Enter keywords..." %>
+        </div>
+        <div class="col-md-4">
+          <%= f.label :category_id_eq, "Category", class: "form-label" %>
+          <%= f.collection_select :category_id_eq, Category.all, :id, :name, { include_blank: "All Categories" }, { class: "form-select" } %>
+        </div>
+        <div class="col-md-3">
+          <%= f.submit "Search", class: "btn btn-primary w-100" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<div class="row mb-4">
+  <div class="col">
+    <a href="/products" class="btn btn-outline-secondary btn-sm <%= 'active' unless params[:filter] %>">All</a>
+    <a href="/products?filter=on_sale" class="btn btn-outline-danger btn-sm <%= 'active' if params[:filter] == 'on_sale' %>">On Sale</a>
+    <a href="/products?filter=new" class="btn btn-outline-success btn-sm <%= 'active' if params[:filter] == 'new' %>">New</a>
+    <a href="/products?filter=recently_updated" class="btn btn-outline-info btn-sm <%= 'active' if params[:filter] == 'recently_updated' %>">Recently Updated</a>
+  </div>
+</div>
+
+<div class="row mb-3">
+  <div class="col">
+    <% @categories.each do |category| %>
+      <a href="/categories/<%= category.id %>" class="btn btn-outline-secondary btn-sm"><%= category.name %></a>
+    <% end %>
+  </div>
+</div>
+
+<div class="row">
+  <% @products.each do |product| %>
+    <%= render 'shared/product_card', product: product %>
+  <% end %>
+</div>
+
+<% if @products.empty? %>
+  <div class="alert alert-info">No products found. Try a different search.</div>
+<% end %>
+
+<div class="d-flex justify-content-center mt-4">
+  <%= paginate @products %>
+</div>

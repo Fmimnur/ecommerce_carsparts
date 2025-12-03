@@ -1,0 +1,29 @@
+<div class="p-5 mb-4 bg-light rounded-3">
+  <div class="container-fluid py-5">
+    <h1 class="display-5 fw-bold">Prairie Performance Auto Parts</h1>
+    <p class="col-md-8 fs-4">Your trusted source for quality automotive parts in Manitoba. Serving car enthusiasts and professionals since 2016.</p>
+    <a href="/products" class="btn btn-primary btn-lg">Shop Now</a>
+  </div>
+</div>
+
+<h2 class="mb-4">Shop by Category</h2>
+<div class="row">
+  <% Category.all.each do |category| %>
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title"><%= category.name %></h5>
+          <p class="card-text"><%= category.description %></p>
+          <a href="/categories/<%= category.id %>" class="btn btn-outline-primary">Browse <%= category.name %></a>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<h2 class="mb-4 mt-5">On Sale</h2>
+<div class="row">
+  <% Product.where(on_sale: true).limit(6).each do |product| %>
+    <%= render 'shared/product_card', product: product %>
+  <% end %>
+</div>

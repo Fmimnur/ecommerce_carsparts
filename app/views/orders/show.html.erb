@@ -1,0 +1,103 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/account">My Account</a></li>
+    <li class="breadcrumb-item active">Order #<%= @order.id %></li>
+  </ol>
+</nav>
+
+<h1>Order #<%= @order.id %></h1>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5>Order Items</h5>
+      </div>
+      <div class="card-body">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @order.order_items.each do |item| %>
+              <tr>
+                <td><a href="/products/<%= item.product.id %>"><%= item.product.name %></a></td>
+                <td>$<%= number_with_precision(item.price, precision: 2) %></td>
+                <td><%= item.quantity %></td>
+                <td>$<%= number_with_precision(item.subtotal, precision: 2) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5>Order Summary</h5>
+      </div>
+      <div class="card-body">
+        <table class="table table-sm">
+          <tbody>
+            <tr>
+              <td>Subtotal</td>
+              <td class="text-end">$<%= number_with_precision(@order.subtotal, precision: 2) %></td>
+            </tr>
+            <% if @order.gst > 0 %>
+              <tr>
+                <td>GST</td>
+                <td class="text-end">$<%= number_with_precision(@order.gst, precision: 2) %></td>
+              </tr>
+            <% end %>
+            <% if @order.pst > 0 %>
+              <tr>
+                <td>PST</td>
+                <td class="text-end">$<%= number_with_precision(@order.pst, precision: 2) %></td>
+              </tr>
+            <% end %>
+            <% if @order.hst > 0 %>
+              <tr>
+                <td>HST</td>
+                <td class="text-end">$<%= number_with_precision(@order.hst, precision: 2) %></td>
+              </tr>
+            <% end %>
+            <tr class="fw-bold">
+              <td>Total</td>
+              <td class="text-end">$<%= number_with_precision(@order.total, precision: 2) %></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h5>Order Status</h5>
+      </div>
+      <div class="card-body">
+        <p><strong>Status:</strong>
+          <% case @order.status %>
+          <% when "pending" %>
+            <span class="badge bg-warning">Pending</span>
+          <% when "paid" %>
+            <span class="badge bg-success">Paid</span>
+          <% when "shipped" %>
+            <span class="badge bg-info">Shipped</span>
+          <% else %>
+            <span class="badge bg-secondary"><%= @order.status.capitalize %></span>
+          <% end %>
+        </p>
+        <p><strong>Date:</strong> <%= @order.created_at.strftime("%B %d, %Y at %I:%M %p") %></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a href="/account" class="btn btn-secondary mt-3">Back to My Account</a>

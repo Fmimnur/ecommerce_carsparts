@@ -1,0 +1,7 @@
+<%= render 'shared/breadcrumbs', breadcrumbs: [{name: "Contact Us", path: "/contact"}] %>
+
+<h1><%= @page&.title || "Contact Us" %></h1>
+
+<div class="content">
+  <%= simple_format(@page&.content || "Contact page content coming soon.") %>
+</div>
