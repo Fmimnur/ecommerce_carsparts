@@ -72,7 +72,7 @@ gem "kaminari", "~> 1.2"
 
 gem "pg", "~> 1.6", :group => :production
 
-gem "stripe", "~> 18.0"
+gem "stripe", "~> 18.1"
 
 gem "rubocop", "~> 1.81", :group => :development
 gem "rubocop-rails", "~> 2.34", :group => :development
