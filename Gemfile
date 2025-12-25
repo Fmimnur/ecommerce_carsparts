@@ -74,5 +74,5 @@ gem "pg", "~> 1.6", :group => :production
 
 gem "stripe", "~> 18.0"
 
-gem "rubocop", "~> 1.81", :group => :development
+gem "rubocop", "~> 1.82", :group => :development
 gem "rubocop-rails", "~> 2.34", :group => :development
